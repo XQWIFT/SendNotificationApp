@@ -1,6 +1,5 @@
 using SendNotificationApp.Classes;
 using SendNotificationApp.Interfaces;
-using static System.Windows.Forms.LinkLabel;
 
 namespace SendNotificationApp.Forms
 {
@@ -10,6 +9,8 @@ namespace SendNotificationApp.Forms
         private readonly INotificationService _smsService;
         private readonly INotificationService _emailService;
         private readonly INotificationService _pushService;
+
+        private int count = 0;
 
         public SendNotificationForm(ILogger logger, INotificationService smsService, INotificationService emailService, INotificationService pushService)
         {
@@ -21,10 +22,12 @@ namespace SendNotificationApp.Forms
             InitializeComponent();
 
             buttonOfSendNotification.Enabled = false;
+            pictureBox.Visible = false;
 
             comboBoxOfNotification.TextChanged += isAllFieldsCompleted!;
             textBoxOfMessage.TextChanged += isAllFieldsCompleted!;
             comboBoxOfNotification.SelectedValueChanged += selectedCombo!;
+            labelOfNotification.Click += Click_Label!;
         }
 
         private void isAllFieldsCompleted(object sender, EventArgs e)
@@ -138,6 +141,22 @@ namespace SendNotificationApp.Forms
             var line = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}";
             richTextBox.AppendText($"{line}\n");
             richTextBox.ScrollToCaret();
+        }
+
+        private void Click_Label(object sender, EventArgs e)
+        {
+            count += 1;
+
+            if (count == 5)
+            {
+                pictureBox.Image = Image.FromFile("Files/photo.jpg");
+                pictureBox.Visible = true;
+            }
+            else if (count == 10)
+            {
+                pictureBox.Visible = false;
+                count = 0;
+            }
         }
     }
 }

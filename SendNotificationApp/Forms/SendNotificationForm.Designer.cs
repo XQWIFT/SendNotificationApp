@@ -36,7 +36,9 @@
             tableLayoutPanel = new TableLayoutPanel();
             labelOfNotification = new Label();
             richTextBox = new RichTextBox();
+            pictureBox = new PictureBox();
             tableLayoutPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             SuspendLayout();
             // 
             // buttonOfSendNotification
@@ -139,12 +141,24 @@
             richTextBox.TabStop = false;
             richTextBox.Text = "";
             // 
+            // pictureBox
+            // 
+            pictureBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pictureBox.Location = new Point(28, 394);
+            pictureBox.Name = "pictureBox";
+            pictureBox.Size = new Size(922, 368);
+            pictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
+            pictureBox.TabIndex = 8;
+            pictureBox.TabStop = false;
+            pictureBox.Visible = false;
+            // 
             // SendNotificationForm
             // 
             AcceptButton = buttonOfSendNotification;
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(975, 770);
+            Controls.Add(pictureBox);
             Controls.Add(richTextBox);
             Controls.Add(labelOfNotification);
             Controls.Add(tableLayoutPanel);
@@ -154,6 +168,7 @@
             Text = "Отправка уведомлений";
             tableLayoutPanel.ResumeLayout(false);
             tableLayoutPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -168,5 +183,6 @@
         private TableLayoutPanel tableLayoutPanel;
         private Label labelOfNotification;
         private RichTextBox richTextBox;
+        private PictureBox pictureBox;
     }
 }

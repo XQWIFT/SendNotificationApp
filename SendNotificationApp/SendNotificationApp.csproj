@@ -40,6 +40,9 @@
     <None Update="Files\like.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Files\photo.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Files\rabbit.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
